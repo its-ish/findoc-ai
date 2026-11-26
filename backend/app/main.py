@@ -3,20 +3,20 @@ from fastapi import FastAPI
 from sqlalchemy import text
 from app.database import engine
 
+from app.database import engine, Base
+import app.models
+
 
 app = FastAPI(
     title="FinDoc AI",
     description="Intelligent financial document processing and reconciliation",
     version="0.1.0",
 )
+Base.metadata.create_all(bind=engine)
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app = FastAPI(
-    title="FinDoc AI",
-    description="Intelligent financial document processing and reconciliation",
-    version="0.1.0",
-)
 
 app.add_middleware(
     CORSMiddleware,
