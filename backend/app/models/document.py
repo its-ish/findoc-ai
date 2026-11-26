@@ -13,7 +13,6 @@ class Document(Base):
     original_filename: Mapped[str] = mapped_column(String(255))
     stored_path: Mapped[str] = mapped_column(String(500))
     file_type: Mapped[str] = mapped_column(String(10))  # pdf, xlsx, csv
-    status: Mapped[str] = mapped_column(String(20), default="uploaded")
-    uploaded_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now()
+    status: Mapped[str] = mapped_column(
+        String(20), default="uploaded", server_default="uploaded"
     )
