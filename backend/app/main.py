@@ -1,5 +1,7 @@
 from fastapi import FastAPI
 
+from app.routers import documents
+
 from sqlalchemy import text
 from app.database import engine
 
@@ -24,6 +26,8 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+app.include_router(documents.router)
 
 
 @app.get("/")
