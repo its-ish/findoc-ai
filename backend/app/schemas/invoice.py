@@ -19,3 +19,15 @@ class InvoiceOut(BaseModel):
     igst: Decimal | None
     invoice_total: Decimal | None
     is_reviewed: bool
+
+
+class InvoiceUpdate(BaseModel):
+    supplier_name: str | None = None
+    gstin: str | None = None
+    invoice_number: str | None = None
+    invoice_date: date | None = None
+    taxable_amount: Decimal | None = None
+    cgst: Decimal | None = None
+    sgst: Decimal | None = None
+    igst: Decimal | None = None
+    invoice_total: Decimal | None = None
