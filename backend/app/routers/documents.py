@@ -13,6 +13,7 @@ router = APIRouter(prefix="/documents", tags=["documents"])
 
 UPLOAD_DIR = Path("uploads")
 ALLOWED_TYPES = {".pdf": "pdf", ".xlsx": "xlsx", ".csv": "csv"}
+MAX_SIZE = 10 * 1024 * 1024  # 10 MB
 
 
 @router.post("/upload", response_model=DocumentOut)
@@ -27,7 +28,10 @@ def upload_document(file: UploadFile, db: Session = Depends(get_db)):
     UPLOAD_DIR.mkdir(exist_ok=True)
     stored_name = f"{uuid.uuid4().hex}{extension}"
     stored_path = UPLOAD_DIR / stored_name
-    stored_path.write_bytes(file.file.read())
+    content = file.file.read()
+    if len(content) > MAX_SIZE:
+        raise HTTPException(status_code=400, detail="File too large. Maximum size is 10 MB.")
+    stored_path.write_bytes(content)
 
     document = Document(
         original_filename=file.filename,
