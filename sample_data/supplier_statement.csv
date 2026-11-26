@@ -1,0 +1,5 @@
+supplier,invoice_no,taxable,cgst,sgst,igst,total
+Sunrise Traders Pvt Ltd,INV-001,100000,9000,9000,0,118000
+Bluewave Supplies,BW-2045,50000,0,0,9500,59500
+Greenfield Agro,GA/77,20000,1800,1800,0,23600
+Sunrise Traders,INV-003,10000,900,900,0,11800
