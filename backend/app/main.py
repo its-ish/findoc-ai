@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import documents
+from app.routers import documents, invoices
 
 from sqlalchemy import text
 from app.database import engine
@@ -28,7 +28,7 @@ app.add_middleware(
 )
 
 app.include_router(documents.router)
-
+app.include_router(invoices.router)
 
 @app.get("/")
 def root():
