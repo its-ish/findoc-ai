@@ -14,6 +14,7 @@ INVOICES = [
     ("Bluewave Supplies", "33BBBBB1111B1Z5", "BW-2045", "12-10-2026", 50000, 0, 0, 9000, 59000),
     # deliberate error: total should be 23600
     ("Greenfield Agro", "33CCCCC2222C1Z5", "GA/77", "18-10-2026", 20000, 1800, 1800, 0, 24000),
+    ("Apex Technologies","33DDDDD3333D1Z5","AT-105","22-10-2026",30000,2700,2700,0,35400),
 ]
 
 
