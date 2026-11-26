@@ -1,5 +1,6 @@
 import re
 from decimal import Decimal
+from datetime import date, datetime
 
 GSTIN_PATTERN = r"\b(\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d])\b"
 
@@ -27,3 +28,12 @@ def parse_invoice_text(text: str) -> dict:
         "igst": _amount("IGST", text),
         "invoice_total": _amount("Total Amount", text),
     }
+def parse_date(value):
+    if not value:
+        return None
+    for fmt in ("%d-%m-%Y", "%d/%m/%Y", "%d.%m.%Y", "%Y-%m-%d"):
+        try:
+            return datetime.strptime(value, fmt).date()
+        except ValueError:
+            continue
+    return None

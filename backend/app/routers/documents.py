@@ -9,6 +9,11 @@ from app.database import get_db
 from app.models.document import Document
 from app.schemas.document import DocumentOut
 
+from app.models.invoice import Invoice
+from app.schemas.invoice import InvoiceOut
+from app.services.extraction import extract_pdf_text
+from app.services.field_parser import parse_date, parse_invoice_text
+
 router = APIRouter(prefix="/documents", tags=["documents"])
 
 UPLOAD_DIR = Path("uploads")
@@ -47,3 +52,25 @@ def upload_document(file: UploadFile, db: Session = Depends(get_db)):
 @router.get("", response_model=list[DocumentOut])
 def list_documents(db: Session = Depends(get_db)):
     return db.scalars(select(Document).order_by(Document.id.desc())).all()
+
+
+
+@router.post("/{document_id}/extract", response_model=InvoiceOut)
+def extract_document(document_id: int, db: Session = Depends(get_db)):
+    document = db.get(Document, document_id)
+    if document is None:
+        raise HTTPException(status_code=404, detail="Document not found.")
+    if document.file_type != "pdf":
+        raise HTTPException(
+            status_code=400, detail="Field extraction supports PDF invoices only."
+        )
+
+    fields = parse_invoice_text(extract_pdf_text(document.stored_path))
+    fields["invoice_date"] = parse_date(fields["invoice_date"])
+
+    invoice = Invoice(document_id=document.id, **fields)
+    document.status = "needs_review"
+    db.add(invoice)
+    db.commit()
+    db.refresh(invoice)
+    return invoice
