@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Python
 __pycache__/
 *.pyc
@@ -21,7 +20,6 @@ dist/
 .vscode/
 .DS_Store
 Thumbs.db
-=======
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
@@ -245,4 +243,3 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
->>>>>>> 49a5d9110e360323c4e942b04e379ccdb58ee1a2
