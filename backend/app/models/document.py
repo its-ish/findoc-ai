@@ -16,3 +16,6 @@ class Document(Base):
     status: Mapped[str] = mapped_column(
         String(20), default="uploaded", server_default="uploaded"
     )
+    uploaded_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), server_default=func.now()
+    )
