@@ -55,7 +55,12 @@ def mismatched_gst_invoices(db):
             "gstin", "taxable_amount", "cgst", "sgst", "igst", "invoice_total")})
         if not result["is_valid"]:
             bad.append({**_ref(inv), "issues": result["issues"]})
-    return {"answer": len(bad), "evidence": bad}
+    summary = [
+        {"supplier": b["supplier"], "invoice_number": b["invoice_number"],
+         "problems": [i["message"] for i in b["issues"]]}
+        for b in bad
+    ]
+    return {"answer": {"count": len(bad), "invoices": summary}, "evidence": bad}
 
 
 def remaining_advance(db):
@@ -89,7 +94,9 @@ def missing_invoices(db):
         ReconciliationRow.run_id == run_id,
         ReconciliationRow.status.in_(["MISSING_IN_STATEMENT", "MISSING_IN_REGISTER"]),
     )).all()
-    return {"answer": len(rows), "run_id": run_id,
+    items = [{"supplier": r.supplier_original, "invoice_number": r.invoice_number,
+              "status": r.status} for r in rows]
+    return {"answer": {"count": len(rows), "items": items}, "run_id": run_id,
             "evidence": [{"status": r.status, "supplier": r.supplier_original,
                           "invoice_number": r.invoice_number, "reason": r.reason}
                          for r in rows]}

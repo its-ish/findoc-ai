@@ -58,7 +58,10 @@ def explain(question: str, result: dict) -> str:
     prompt = (
         "Answer the question in one or two plain sentences using ONLY the data "
         "below. Do not calculate, estimate or add facts. Copy numbers exactly as "
-        "given, in Indian rupees.\n\n"
+        "given, in Indian rupees. A field named count is a number of items, not an "
+        "invoice number. Name suppliers or invoice numbers only when the data "
+        "lists them, mention any issues or flags in the data, and never comment "
+        "on information the data does not contain.\n\n"
         f"Question: {question}\n"
         f"Data: {json.dumps(result, default=str)}"
     )

@@ -2,7 +2,6 @@ from fastapi import FastAPI
 
 from app.routers import assistant, advances, dashboard, documents, invoices, reconciliation
 
-from sqlalchemy import text
 from app.database import engine
 
 from app.database import engine, Base
@@ -51,8 +50,3 @@ def about():
         "version": "0.1.0"
     }
 
-@app.get("/db-check")
-def db_check():
-    with engine.connect() as connection:
-        result = connection.execute(text("SELECT version()"))
-        return {"database": result.scalar()}
