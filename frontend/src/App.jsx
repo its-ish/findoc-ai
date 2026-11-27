@@ -10,12 +10,15 @@ import Advances from "./pages/Advances";
 
 import Dashboard from "./pages/Dashboard";
 
+import Assistant from "./pages/Assistant";
+
 const links = [
   ["/", "Dashboard"],
   ["/upload", "Upload"],
   ["/invoices", "Invoices"],
   ["/reconciliation", "Reconciliation"],
   ["/advances", "Advances"],
+  ["/assistant", "Assistant"]
 ];
 
 function Placeholder({ name }) {
@@ -48,6 +51,7 @@ export default function App() {
             <Route path="/invoices" element={<Invoices />} />
             <Route path="/reconciliation" element={<Reconciliation />} />
             <Route path="/advances" element={<Advances />} />
+            <Route path="/assistant" element={<Assistant />} />
           </Routes>
         </main>
       </div>
