@@ -1,21 +1,48 @@
-import { useEffect, useState } from "react";
+import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 
-function App() {
-  const [status, setStatus] = useState("Checking...");
+import Dashboard from "./pages/Dashboard";
 
-  useEffect(() => {
-    fetch("http://127.0.0.1:8000/health")
-      .then((response) => response.json())
-      .then((data) => setStatus(data.status))
-      .catch(() => setStatus("Backend not reachable"));
-  }, []);
+const links = [
+  ["/", "Dashboard"],
+  ["/upload", "Upload"],
+  ["/invoices", "Invoices"],
+  ["/reconciliation", "Reconciliation"],
+  ["/advances", "Advances"],
+];
 
-  return (
-    <div style={{ padding: "2rem", fontFamily: "sans-serif" }}>
-      <h1>FinDoc AI</h1>
-      <p>Backend status: {status}</p>
-    </div>
-  );
+function Placeholder({ name }) {
+  return <p className="text-gray-500">{name} page coming next.</p>;
 }
 
-export default App;
+export default function App() {
+  return (
+    <BrowserRouter>
+      <div className="min-h-screen bg-gray-50 text-gray-900">
+        <nav className="flex items-center gap-6 bg-slate-900 px-6 py-3 text-sm text-white">
+          <span className="text-lg font-semibold">FinDoc AI</span>
+          {links.map(([to, label]) => (
+            <NavLink
+              key={to}
+              to={to}
+              end
+              className={({ isActive }) =>
+                isActive ? "font-semibold text-sky-300" : "text-slate-300 hover:text-white"
+              }
+            >
+              {label}
+            </NavLink>
+          ))}
+        </nav>
+        <main className="mx-auto max-w-6xl p-6">
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/upload" element={<Placeholder name="Upload" />} />
+            <Route path="/invoices" element={<Placeholder name="Invoices" />} />
+            <Route path="/reconciliation" element={<Placeholder name="Reconciliation" />} />
+            <Route path="/advances" element={<Placeholder name="Advances" />} />
+          </Routes>
+        </main>
+      </div>
+    </BrowserRouter>
+  );
+}
