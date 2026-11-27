@@ -6,6 +6,8 @@ import Invoices from "./pages/Invoices";
 
 import Reconciliation from "./pages/Reconciliation";
 
+import Advances from "./pages/Advances";
+
 import Dashboard from "./pages/Dashboard";
 
 const links = [
@@ -45,7 +47,7 @@ export default function App() {
             <Route path="/upload" element={<Upload />} />
             <Route path="/invoices" element={<Invoices />} />
             <Route path="/reconciliation" element={<Reconciliation />} />
-            <Route path="/advances" element={<Placeholder name="Advances" />} />
+            <Route path="/advances" element={<Advances />} />
           </Routes>
         </main>
       </div>
