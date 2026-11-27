@@ -1,5 +1,7 @@
 import { BrowserRouter, NavLink, Route, Routes } from "react-router-dom";
 
+import Upload from "./pages/Upload";
+
 import Dashboard from "./pages/Dashboard";
 
 const links = [
@@ -36,7 +38,7 @@ export default function App() {
         <main className="mx-auto max-w-6xl p-6">
           <Routes>
             <Route path="/" element={<Dashboard />} />
-            <Route path="/upload" element={<Placeholder name="Upload" />} />
+            <Route path="/upload" element={<Upload />} />
             <Route path="/invoices" element={<Placeholder name="Invoices" />} />
             <Route path="/reconciliation" element={<Placeholder name="Reconciliation" />} />
             <Route path="/advances" element={<Placeholder name="Advances" />} />
