@@ -1,7 +1,7 @@
 import uuid
 from pathlib import Path
 
-from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
@@ -51,9 +51,10 @@ def _row_values(result: dict) -> dict:
 
 
 @router.post("/run")
-def run_reconciliation(register: UploadFile, statement: UploadFile,
+def run_reconciliation(register_file: UploadFile = File(alias="register"),
+                       statement: UploadFile = File(),
                        db: Session = Depends(get_db)):
-    reg_doc = _save(register, db)
+    reg_doc = _save(register_file, db)
     stm_doc = _save(statement, db)
     try:
         results = reconcile(load_records(reg_doc.stored_path),

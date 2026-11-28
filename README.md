@@ -134,6 +134,8 @@ npm run dev
 
 Open http://localhost:5173
 
+> **Note:** the backend only accepts requests from `http://localhost:5173`. If Vite starts on another port (5174, for example), another process is using 5173. Stop it, or you will see "Failed to fetch" in the browser.
+
 **4. Tests.**
 
 ```powershell
